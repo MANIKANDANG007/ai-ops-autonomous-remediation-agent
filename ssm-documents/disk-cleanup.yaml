@@ -1,0 +1,17 @@
+schemaVersion: "2.2"
+description: Safe disk cleanup
+mainSteps:
+  - action: aws:runShellScript
+    name: cleanup
+    inputs:
+      runCommand:
+        - set -euo pipefail
+        - echo "Before cleanup disk usage:"
+        - df -h /
+        - echo "Pruning package caches"
+        - if command -v apt-get >/dev/null 2>&1; then sudo apt-get clean; fi
+        - if command -v yum >/dev/null 2>&1; then sudo yum clean all; fi
+        - echo "Vacuuming system logs (7 days)"
+        - if command -v journalctl >/dev/null 2>&1; then sudo journalctl --vacuum-time=7d; fi
+        - echo "Cleanup complete. After cleanup disk usage:"
+        - df -h /

@@ -1,0 +1,33 @@
+{
+  "version": "0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "detail-type": "CloudWatch Alarm State Change",
+  "source": "aws.cloudwatch",
+  "account": "123456789012",
+  "time": "2026-04-28T00:00:00Z",
+  "region": "ap-south-1",
+  "resources": [
+    "arn:aws:cloudwatch:ap-south-1:123456789012:alarm:prod-disk-usage-high"
+  ],
+  "detail": {
+    "alarmName": "prod-disk-usage-high",
+    "state": {
+      "value": "ALARM"
+    },
+    "configuration": {
+      "metrics": [
+        {
+          "metricStat": {
+            "metric": {
+              "namespace": "CWAgent",
+              "name": "disk_used_percent",
+              "dimensions": {
+                "InstanceId": "i-1234567890abcdef0"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
